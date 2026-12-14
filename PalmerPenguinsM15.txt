@@ -1,0 +1,54 @@
+Act as a Python programming tutor. I’m a beginning Python programmer working with counts for three penguin species. Identify the two logic errors in the starter program below. The total should be 342, and Adelie should have the largest count. Briefly explain each error and show the corrected Python statement.
+
+[Starter program from the attached screenshot]
+
+# PyM15
+# Kyler Dulaney
+# 12/13/2026
+# Module 15 Lab and Programming Assignment
+# Palmer Penguins species data
+species = ["Adelie", "Chinstrap", "Gentoo"]
+counts = [151, 68, 123]
+print("Palmer Penguins Analysis")
+print()
+# Calculate the total number of penguins
+total = counts[0] + counts[1]
+# Find the species with the largest count
+largest_index = counts.index(min(counts))
+largest_species = species[largest_index]
+largest_count = counts[largest_index]
+# Calculate the percentage of the largest species
+percentage = largest_count / total * 100
+# Display the results
+print("Total penguins:", total)
+print("Largest species:", largest_species)
+print("Largest count:", largest_count)
+print(f"Percentage of total: {percentage:.2f}%")
+
+[Output shown in the screenshot]
+
+Palmer Penguins Analysis
+
+Total penguins: 219
+Largest species: Chinstrap
+Largest count: 68
+Percentage of total: 31.05%
+
+1. **The total leaves out Gentoo.** `counts[0] + counts[1]` adds only Adelie and Chinstrap. `sum(counts)` adds all three counts and gives `342`.
+
+   ```python
+   total = sum(counts)
+   ```
+
+2. **The program looks up the smallest count.** `min(counts)` returns `68`, which belongs to Chinstrap. Use `max(counts)` to get `151`, then `.index()` to find its position in the list. That position matches Adelie in `species`.
+
+   ```python
+   largest_index = counts.index(max(counts))
+   ```
+Evaluate the AI Response
+
+    Yes. The AI correctly identified that the total skipped the Gentoo count and that min() selected the smallest count. After replacing both lines, I reran the cell and got 342 total penguins, with Adelie as the largest group at 151.
+
+    I should verify AI-generated code because a program can run without errors and still give the wrong answer. When I first added the corrected lines above the originals, the old lines changed the values again, so checking the output helped me catch the problem.
+
+    One risk is reporting incorrect results from a program that appears to work. In this example, someone could report Chinstrap as the largest group and use that incorrect result in a chart or report.
